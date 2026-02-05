@@ -1,0 +1,65 @@
+﻿<div class="modal fade" id="aiAnalysisModal" tabindex="-1" aria-labelledby="aiModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      
+        <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+
+            <div class="modal-header text-white py-3 border-0" style="background-color: #1a202c; border-radius: 0;">
+                <h5 class="modal-title fw-bold" id="aiModalLabel">
+                    <i class="fas fa-robot me-2"></i>AI Oyuncu Analizi
+                </h5>
+               
+            </div>
+
+            <div class="modal-body p-4 bg-white">
+                <div class="mb-4">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label text-muted small fw-bold">Oyuncu Adı Soyadı</label>
+                            <input type="text" id="modalPlayerName" class="form-control bg-light border-0 rounded-3" readonly>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label text-muted small fw-bold">Mevki</label>
+                            <input type="text" id="modalPosition" class="form-control bg-light border-0 rounded-3" readonly>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label text-muted small fw-bold">Oynadığı Takım</label>
+                            <input type="text" id="modalTeamName" class="form-control bg-light border-0 rounded-3" readonly>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold text-dark">
+                        <i class="fas fa-brain text-primary me-1"></i> AI Teknik Analiz
+                    </label>
+                    <textarea id="aiAnalysisText" class="form-control rounded-3" rows="8"
+                              placeholder="AI analizi burada görünecek..."
+                              style="resize: none; font-style: italic; background-color: #f8fafc; border: 1px solid #e2e8f0;"></textarea>
+                </div>
+
+                <div id="loadingSpinner" class="text-center py-4" style="display: none;">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Yükleniyor...</span>
+                    </div>
+                    <p class="text-muted mt-2 fw-bold small">AI analizi oluşturuluyor, lütfen bekleyin...</p>
+                </div>
+            </div>
+
+            <div class="modal-footer border-0 pt-0 pb-4 px-4 justify-content-center">
+                <input type="hidden" id="currentPlayerId" value="">
+
+                <button type="button" id="btnGenerateAI" class="btn btn-primary fw-bold px-4 py-2 rounded-3 shadow-sm" onclick="generateAIAnalysis()">
+                    <i class="fas fa-magic me-2"></i>AI Analiz Oluştur
+                </button>
+
+                <button type="button" id="btnSaveAnalysis" class="btn btn-success fw-bold px-4 py-2 rounded-3 shadow-sm" onclick="saveAnalysis()" style="display: none;">
+                    <i class="fas fa-save me-2"></i>Analizi Kaydet
+                </button>
+
+                <button type="button" class="btn btn-secondary fw-bold px-4 py-2 rounded-3" data-bs-dismiss="modal">
+                    Vazgeç
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,106 @@
+﻿@model FootballAI.Business.Dtos.PlayerDto
+
+@{
+    ViewData["Title"] = "Yeni Oyuncu";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+           
+            <div class="card border-0 shadow hover-card rounded-4 overflow-hidden">
+
+                @* Kart Başlığı *@
+                <div class="card-header py-3" style="background-color: #1a202c;">
+                    <h3 class="card-title text-white mb-0 fw-bold text-center">Yeni Oyuncu Ekle</h3>
+                </div>
+
+                <div class="card-body p-4 bg-white">
+                    <form method="post">
+                        @* Oyuncu Adı - Autocomplete Burada Çalışacak *@
+                        <div class="form-group mb-3">
+                            <label class="form-label fw-bold text-dark">Oyuncu Adı Soyadı</label>
+                            <input type="text" id="FullName" asp-for="FullName" class="form-control rounded-3 py-2" placeholder="Harf girmeye başlayın (Örn: Victor)..." required />
+                            <small class="text-muted">API üzerinden otomatik tamamlama için en az 3 harf giriniz.</small>
+                        </div>
+
+                        @* Mevki *@
+                        <div class="form-group mb-3">
+                            <label class="form-label fw-bold">Mevki</label>
+                            @Html.DropDownListFor(x => x.Position, (List<SelectListItem>)ViewBag.PositionList, "--- Mevki Seçiniz ---", new { @class = "form-select rounded-3 py-2" })
+                        </div>
+
+                        @* Takım Seçimi (Dropdown) *@
+                        <div class="form-group mb-4">
+                            <label class="form-label fw-bold text-dark">Oynadığı Takım</label>
+                            @Html.DropDownListFor(x => x.TeamId, (List<SelectListItem>)ViewBag.TeamList, "--- Takım Seçiniz ---", new { @class = "form-select rounded-3 py-2" })
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            @* Kaydet Butonu *@
+                            <button type="submit" class="btn btn-success fw-bold px-4 py-2 rounded-3 shadow-sm">
+                                <i class="fas fa-user-check me-2"></i>Oyuncuyu Kaydet
+                            </button>
+
+                            @* İptal Butonu *@
+                            <a href="/Player/Index" class="btn btn-secondary fw-bold px-4 py-2 rounded-3 shadow-sm">
+                                Vazgeç
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @* Autocomplete için gerekli kütüphaneler *@
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // "FullName" ID'li input alanına autocomplete bağlıyoruz
+            $("#FullName").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: "/Player/SearchPlayersFromApi", // Controller'daki metodun
+                        type: "GET",
+                        data: { term: request.term },
+                        success: function (data) {
+                            response(data); // Gelen listeyi ekrana dök
+                        }
+                    });
+                },
+                minLength: 3 // 3 harf girince aramaya başla
+            });
+        });
+    </script>
+}
+
+<style>
+    /* Input ve Select odaklanma rengi */
+    .form-control:focus, .form-select:focus {
+        border-color: #1a202c;
+        box-shadow: 0 0 0 0.25rem rgba(26, 32, 44, 0.1);
+    }
+
+    /* Hover efekti */
+    .hover-card {
+        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    }
+
+        .hover-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12) !important;
+        }
+
+    /* Autocomplete listesinin tasarımı */
+    .ui-autocomplete {
+        z-index: 1050;
+        border-radius: 8px;
+        padding: 5px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+</style>

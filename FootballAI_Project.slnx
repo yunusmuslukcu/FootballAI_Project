@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/BusinessLayer/">
+    <Project Path="FootballAI.Business/FootballAI.Business.csproj" />
+  </Folder>
+  <Folder Name="/DataAccessLayer/">
+    <Project Path="FootballAI.DataAccess/FootballAI.DataAccess.csproj" />
+  </Folder>
+  <Folder Name="/EntityLayer/">
+    <Project Path="FootballAI.Entity/FootballAI.Entity.csproj" />
+  </Folder>
+  <Folder Name="/UILayer/">
+    <Project Path="FootballAI.WebUI/FootballAI.WebUI.csproj" />
+  </Folder>
+</Solution>

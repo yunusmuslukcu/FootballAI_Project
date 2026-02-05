@@ -1,0 +1,120 @@
+﻿@using FootballAI.WebUI.Models
+@model DashboardViewModel
+
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<div class="container mt-4">
+    <div class="card border-0 shadow hover-card rounded-4 overflow-hidden mb-4" style="background: linear-gradient(135deg, #ffffff 0%, #f7fafc 100%);">
+        <div class="card-body p-5">
+            <div class="row align-items-center text-center text-md-start">
+                @* Sol Taraf: Metin İçeriği *@
+                <div class="col-md-7">
+                    <h1 class="display-4 fw-bold text-dark mb-3">
+                        Football AI
+                    </h1>
+                    <p class="text-secondary fw-medium mb-4" style="line-height: 1.8; font-size: 1.1rem; max-width: 600px;">
+                        Yeşil sahaların bitmek bilmeyen tutkusunu yapay zekanın stratejik gücüyle birleştiriyoruz.
+                        Karmaşık veri akışlarını anlamlı içgörülere dönüştürerek futbolun geleceğini tasarlayın.
+                    </p>
+
+                    @* Hızlı Erişim Butonları *@
+                    <div class="d-flex gap-2 justify-content-center justify-content-md-start">
+                        <a href="/Player/AddPlayer" class="btn btn-header-color rounded-pill px-4 py-2 fw-bold shadow-sm">
+                            <i class="fas fa-plus me-2"></i>Yeni Oyuncu
+                        </a>
+                        <a href="/Team/AddTeam" class="btn btn-header-color rounded-pill px-4 py-2 fw-bold shadow-sm">
+                            <i class="fas fa-shield-alt me-2"></i>Takım Ekle
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-5 text-center d-none d-md-block">
+                    <div class="position-relative py-4">
+                        <div class="animate-float">
+                            <img src="~/Images/Logo.png"
+                                 alt="Scout Icon"
+                                 class="img-fluid"
+                                 style="max-height: 280px; mix-blend-mode: multiply; filter: drop-shadow(5px 15px 10px rgba(0,0,0,0.08));" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* Sayısal İstatistik Kartları *@
+    <div class="row text-center">
+        @* Oyuncular Kartı *@
+        <div class="col-md-6 mb-4">
+            <div class="card border-0 shadow hover-card h-100 rounded-4">
+                <div class="card-body d-flex flex-column justify-content-center p-5">
+                    <div class="mb-3">
+                        <i class="fas fa-users-cog fa-3x text-primary"></i>
+                    </div>
+                    <h5 class="card-title text-muted text-uppercase fw-semibold mb-3">Kayıtlı Oyuncu</h5>
+                    <p class="display-2 fw-bold text-dark mb-4">@Model.TotalPlayerCount</p>
+                    <a href="/Player/Index" class="btn btn-header-color py-3 fw-bold shadow-sm rounded-3 mt-auto">Oyuncuları Yönet</a>
+                </div>
+            </div>
+        </div>
+
+        @* Takımlar Kartı *@
+        <div class="col-md-6 mb-4">
+            <div class="card border-0 shadow hover-card h-100 rounded-4">
+                <div class="card-body d-flex flex-column justify-content-center p-5">
+                    <div class="mb-3">
+                        <i class="fas fa-shield-alt fa-3x text-success"></i>
+                    </div>
+                    <h5 class="card-title text-muted text-uppercase fw-semibold mb-3">Toplam Takım</h5>
+                    <p class="display-2 fw-bold text-dark mb-4">@Model.TotalTeamCount</p>
+                    <a href="/Team/Index" class="btn btn-header-color py-3 fw-bold shadow-sm rounded-3 mt-auto">Takımları Yönet</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn-header-color {
+        background-color: #1a202c;
+        color: white;
+        border: none;
+        transition: all 0.3s ease;
+    }
+
+        .btn-header-color:hover {
+            background-color: #2d3748;
+            color: #63b3ed;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+    .hover-card {
+        transition: all 0.3s ease-in-out;
+        background-color: #ffffff;
+    }
+
+        .hover-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12) !important;
+        }
+
+    .animate-float {
+        animation: float 3s ease-in-out infinite;
+    }
+
+    @@keyframes float {
+        0% {
+            transform: translateY(0px);
+        }
+
+        50% {
+            transform: translateY(-15px);
+        }
+
+        100% {
+            transform: translateY(0px);
+        }
+    }
+</style>

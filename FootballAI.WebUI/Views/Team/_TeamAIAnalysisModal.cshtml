@@ -1,0 +1,42 @@
+﻿<div class="modal fade" id="teamAIModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-header text-white border-0 py-3" style="background-color: #1a202c;">
+                <h5 class="modal-title fw-bold"><i class="fas fa-shield-alt me-2 text-primary"></i>AI Takım Strateji Analizi</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <input type="hidden" id="currentTeamId" />
+                <div class="row mb-3">
+                    <div class="col-md-12">
+                        <label class="small text-muted fw-bold text-uppercase">Analiz Edilen Takım</label>
+                        <input type="text" id="modalTeamName" class="form-control bg-light border-0 fw-bold" readonly>
+                    </div>
+                </div>
+
+                <div class="ai-content-area position-relative p-3 bg-light rounded-3 shadow-inner" style="min-height: 250px;">
+                    <div id="teamLoadingSpinner" class="position-absolute top-50 start-50 translate-middle text-center" style="display:none;">
+                        <div class="spinner-border text-primary mb-2" role="status"></div>
+                        <p class="small text-muted fw-bold">AI Teknik Direktör Raporu Hazırlanıyor...</p>
+                    </div>
+
+                    <textarea id="teamAIAnalysisText" class="form-control bg-transparent border-0 text-secondary"
+                              style="height: 220px; font-style: italic; resize: none;" readonly></textarea>
+                </div>
+            </div>
+            <div class="modal-footer border-0 pb-4">
+                @* Analiz Oluştur Butonu *@
+                <button type="button" class="btn btn-primary px-4 py-2 fw-bold shadow-sm rounded-pill" id="btnGenerateTeamAI" onclick="generateTeamAI()">
+                    <i class="fas fa-magic me-2"></i>Analiz Oluştur
+                </button>
+
+                @* YENİ: Analizi Kaydet Butonu (Başlangıçta gizli) *@
+                <button type="button" class="btn btn-success px-4 py-2 fw-bold shadow-sm rounded-pill" id="btnSaveTeamAnalysis" onclick="saveTeamAnalysis()" style="display:none;">
+                    <i class="fas fa-save me-2"></i>Analizi Kaydet
+                </button>
+
+                <button type="button" class="btn btn-secondary px-4 py-2 fw-bold shadow-sm rounded-pill" data-bs-dismiss="modal">Kapat</button>
+            </div>
+        </div>
+    </div>
+</div>

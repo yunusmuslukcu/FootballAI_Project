@@ -1,0 +1,140 @@
+﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - FootballAI</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Tüm sayfa yapısı */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #edf2f7;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* Layout*/
+        .custom-layout-bg {
+            background-color: #1a202c !important;
+        }
+
+        /* Navbar*/
+        .navbar-brand {
+            font-weight: 700 !important;
+            color: #ffffff !important;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-weight: 600 !important;
+            color: #e2e8f0 !important;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            padding-left: 15px !important;
+            padding-right: 15px !important;
+        }
+
+            .nav-link:hover {
+                color: #63b3ed !important;
+                transform: translateY(-1px);
+            }
+
+        /* Ana İçerik Alanı*/
+        .container-main {
+            flex: 1;
+            padding-top: 20px;
+        }
+
+        /* Footer Düzenlemesi */
+        footer {
+            background-color: #1a202c !important;
+            color: #cbd5e1 !important;
+            padding: 25px 0;
+            margin-top: auto;
+        }
+
+        .hover-card {
+            transition: all 0.3s ease-in-out;
+        }
+
+            .hover-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+            }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark custom-layout-bg border-bottom shadow-sm mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="/">
+                    <img src="~/images/logo.png" alt="Logo" style="height: 32px; margin-right: 10px;">
+                    FootballAI
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1 ms-3">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Home/Index">Ana Sayfa</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Team/Index">Takımlar</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Player/Index">Oyuncular</a>
+                        </li>
+                    </ul>
+
+                    @* SAĞ TARAF: Kullanıcı Bilgisi ve Çıkış *@
+                    <div class="d-flex align-items-center me-2">
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <span class="text-white me-3 fw-medium">
+                                <i class="fas fa-user-circle me-1 text-info"></i> @User.Identity.Name
+                            </span>
+                            <a href="/Login/Logout"
+                               class="btn btn-sm btn-outline-light rounded-2 fw-bold px-3"
+                               onclick="return confirm('Oturumu kapatmak istediğinize emin misiniz?')">
+                                <i class="fas fa-sign-out-alt me-1"></i> Çıkış Yap
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container container-main">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer text-center border-top">
+        <div class="container text-white">
+            &copy; 2026 - <span class="fw-bold">FootballAI</span> - Futbolun Geleceği
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

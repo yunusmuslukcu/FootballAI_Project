@@ -1,0 +1,134 @@
+﻿@model FootballAI.Business.Dtos.TeamDto
+
+@{
+    ViewData["Title"] = "Yeni Takım";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            @* Kart Yapısı*@
+            <div class="card border-0 shadow hover-card rounded-4 overflow-hidden">
+
+                @* Kart Başlığı *@
+                <div class="card-header py-3" style="background-color: #1a202c;">
+                    <h3 class="card-title text-white mb-0 fw-bold text-center">Yeni Takım Ekle</h3>
+                </div>
+
+                <div class="card-body p-4 bg-white">
+                    <form method="post">
+                        <div class="form-group mb-3">
+                            <label class="fw-bold text-dark mb-2">Takım Adı</label>
+                            
+                            <input type="text" id="teamSearch" asp-for="Name" class="form-control rounded-3 py-2"
+                                   placeholder="Takım ismini yazmaya başlayın (Örn: Manchester)..." required />
+                            <small class="text-muted d-block mt-1">
+                                <i class="fas fa-info-circle me-1"></i>En az 3 karakter girince sonuçlar filtrelenir...
+                            </small>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label class="fw-bold text-dark mb-2">Lig</label>
+                           
+                            <input type="text" id="leagueInput" asp-for="League" class="form-control rounded-3 py-2"
+                                   placeholder="Örn: Trendyol Süper Lig" required />
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            @* Kaydet Butonu *@
+                            <button type="submit" id="saveBtn" class="btn btn-success fw-bold px-4 py-2 rounded-3 shadow-sm">
+                                <i class="fas fa-save me-2"></i>Kaydet ve Gönder
+                            </button>
+
+                            @* İptal Butonu *@
+                            <a href="/Team/Index" class="btn btn-secondary fw-bold px-4 py-2 rounded-3 shadow-sm">
+                                Vazgeç
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @* jQuery UI için gerekli kütüphaneler *@
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $("#teamSearch").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: "/Team/SearchTeamsFromApi",
+                        type: "GET",
+                        data: { term: request.term },
+                        success: function (data) {
+                            
+                            response(data);
+                        },
+                        error: function () {
+                            console.log("API araması sırasında bir hata oluştu.");
+                        }
+                    });
+                },
+                minLength: 3, // API limitini korumak için 3 karakter sınırı
+                select: function (event, ui) {
+                   
+                    $("#leagueInput").val(ui.item.league);
+
+                    console.log("Seçilen: " + ui.item.value + " | Lig: " + ui.item.league);
+
+                    
+                    setTimeout(function() {
+                        $("#saveBtn").focus();
+                    }, 150);
+                }
+            });
+        });
+    </script>
+}
+
+<style>
+    
+    .form-control:focus {
+        border-color: #1a202c;
+        box-shadow: 0 0 0 0.25rem rgba(26, 32, 44, 0.1);
+    }
+
+ 
+    .hover-card {
+        transition: transform 0.3s ease;
+    }
+
+        .hover-card:hover {
+            transform: translateY(-5px);
+        }
+
+    
+    .ui-autocomplete {
+        max-height: 300px; 
+        overflow-y: auto; 
+        overflow-x: hidden; 
+        border-radius: 12px !important;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.1) !important;
+        border: 1px solid #e2e8f0 !important;
+        padding: 8px 0 !important;
+        background: white !important;
+        z-index: 9999 !important;
+    }
+
+    .ui-menu-item-wrapper {
+        padding: 10px 20px !important;
+        font-weight: 500 !important;
+    }
+
+    .ui-state-active, .ui-widget-content .ui-state-active {
+        background-color: #1a202c !important;
+        border: none !important;
+        color: white !important;
+        margin: 0 !important;
+    }
+</style>
